@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anya's 2D Platformer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+  <div id="game-container">
+    <!-- Permanent HUD -->
+    <header id="game-header">
+      <div class="score-board">✨ Score: <span id="score">0</span></div>
+      <button id="btn-gravity-toggle" class="secondary-btn" style="margin: 0 20px; font-size: 14px; padding: 5px 10px;">Gravity: ON</button>
+      <div class="puzzle-board">
+        <div>🧩 Stella Pieces: <span id="pieces">0</span>/8</div>
+        <div id="puzzle-visual" class="puzzle-visual"></div>
+      </div>
+    </header>
+
+    <!-- Canvas Gameplay Area -->
+    <div id="screen-game" class="screen">
+      <canvas id="gameCanvas" width="800" height="400"></canvas>
+
+      <!-- Minimap Overlay -->
+      <div id="minimap-container">
+        <div class="minimap-title">Sector Progress</div>
+        <div id="minimap-track">
+          <div id="minimap-player"></div>
+          <div id="minimap-house-icon">🏠</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overworld UI Screen -->
+    <div id="screen-map" class="screen overlay-screen active">
+      <h1>Overworld Map 🗺️</h1>
+      <div id="map-path">
+        <div id="map-progress-bar"></div>
+        <div class="map-node" id="node-0" data-label="School">🏫</div>
+        <div class="map-node" id="node-1" data-label="House 1">🏠</div>
+        <div class="map-node" id="node-2" data-label="House 2">🏠</div>
+        <div class="map-node" id="node-3" data-label="House 3">🏠</div>
+        <div class="map-node" id="node-4" data-label="House 4">🏠</div>
+        <div class="map-node" id="node-5" data-label="Home">🏡</div>
+      </div>
+      <p id="map-message">Anya is at School. Time to begin!</p>
+      <button id="btn-travel" class="primary-btn">Start Journey To City Sector 1</button>
+      <button id="btn-continue-riddle" class="primary-btn" style="display:none;">Enter House for Riddle
+        Challenge</button>
+    </div>
+
+    <!-- Riddle UI -->
+    <div id="screen-riddle" class="screen overlay-screen">
+      <h2 id="house-title">House 1</h2>
+      <div class="riddle-container">
+        <div class="riddle-header">
+          <span id="riddle-status">Question 1 / 3</span>
+          <span class="chances">Chances: <span id="chances-left">2</span>/2 ❤️</span>
+        </div>
+        <p id="question-text" class="question">Loading question...</p>
+        <div id="options-container" class="options-grid"></div>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="screen-gameover" class="screen overlay-screen">
+      <h1 class="error-text">GAME OVER 😢</h1>
+      <p>Anya failed! All Stella pieces lost. Back to school...</p>
+      <button id="btn-restart" class="primary-btn">Restart Journey</button>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="screen-victory" class="screen overlay-screen">
+      <h1>Welcome Home, Anya! 🎉</h1>
+      <img src="../assets/parents.png" alt="Loid and Yor"
+        style="height: 120px; object-fit: contain; margin-bottom: 20px;">
+      <p>Loid and Yor are extremely proud of your new Stella Stars!</p>
+      <div class="victory-stats">
+        <h2>Final Pts: <span id="final-score">0</span> / 36</h2>
+      </div>
+      <button id="btn-go-shop" class="primary-btn">Visit Upgrade Shop 🛒</button>
+    </div>
+
+    <!-- Shop Screen -->
+    <div id="screen-shop" class="screen overlay-screen">
+      <h1>Anya's Wardrobe 🎀</h1>
+      <p>Available Points: <span id="shop-points">0</span></p>
+      <div id="shop-items" class="shop-grid"></div>
+      <button id="btn-shop-done" class="secondary-btn">Finished! Play Again</button>
+    </div>
+  </div>
+
+  <script src="../js/riddles.js"></script>
+  <script src="../js/player.js"></script>
+  <script src="../js/world.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+
+</html>
